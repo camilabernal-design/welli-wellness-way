@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { forwardRef, useState } from "react";
 import { ArrowRight, Plus, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 
 interface ModuleProps {
   onComplete: () => void;
@@ -46,7 +47,7 @@ const roles = [
 
 type RoleKey = "doctor" | "admin" | "finance" | "marketing";
 
-const ModuleTeamRegistration = ({ onComplete }: ModuleProps) => {
+const ModuleTeamRegistration = forwardRef<HTMLDivElement, ModuleProps>(({ onComplete }, ref) => {
   const [formData, setFormData] = useState<FormData>({
     nit: "",
     doctor: { members: [createNewMember()] },
@@ -161,8 +162,32 @@ const ModuleTeamRegistration = ({ onComplete }: ModuleProps) => {
     formData[role].members.some((m) => m.name && m.email);
 
   return (
-    <div className="module-container">
-      <div className="max-w-4xl mx-auto">
+    <div ref={ref} className="module-container">
+      <div className="max-w-4xl mx-auto text-indigo-950">
+        <section className="mb-10" aria-labelledby="team-purpose-title">
+          <h1 id="team-purpose-title" className="text-3xl md:text-4xl font-bold leading-tight mb-6">
+            El éxito no lo hace una persona.<br />
+            <span className="bg-welli-yellow text-welli-yellow-foreground px-2 box-decoration-clone">Lo hace tu equipo.</span>
+          </h1>
+          <p className="text-lg mb-6">Cuando todos hablan de Welli, más pacientes dicen que sí.</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { role: "El doctor", action: "recomienda", description: "Su confianza abre la puerta al sí." },
+              { role: "Tu equipo", action: "ofrece", description: "Asesores y asistentes presentan las cuotas a cada paciente." },
+              { role: "Administración", action: "convierte", description: "Hace seguimiento y lleva cada solicitud a desembolso." },
+              { role: "Mercadeo", action: "atrae", description: "Le cuenta al mundo que en tu clínica se puede pagar a cuotas." },
+            ].map(({ role, action, description }) => (
+              <div key={role} className="bg-welli-yellow/15 border border-welli-yellow rounded-lg p-5">
+                <h2 className="text-base font-bold mb-2">{role}</h2>
+                <p className="text-2xl font-bold mb-3">{action}</p>
+                <p className="text-sm">{description}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 bg-welli-yellow text-welli-yellow-foreground rounded-lg p-5 text-lg">
+            <strong>Preséntanos a tu equipo</strong> y hagamos crecer tu clínica juntos.
+          </p>
+        </section>
 
         {/* BLOQUE NIT */}
         <div className="card-elevated p-8 mb-10 border border-gray-100">
@@ -232,7 +257,9 @@ const ModuleTeamRegistration = ({ onComplete }: ModuleProps) => {
                     />
 
                     {!isSubmitted && (
-                      <button
+                      <Button
+                        variant="ghost"
+                        size="icon"
                         type="button"
                         aria-label="Eliminar integrante"
                         title="Eliminar integrante"
@@ -242,29 +269,30 @@ const ModuleTeamRegistration = ({ onComplete }: ModuleProps) => {
                         className="text-gray-400 hover:text-red-500 transition"
                       >
                         <Trash2 size={18} />
-                      </button>
+                      </Button>
                     )}
                   </div>
                 ))}
 
                 {!isSubmitted && (
                   <>
-                    <button
+                    <Button
+                      variant="outline"
                       onClick={() => addMember(role.key)}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 hover:border-primary hover:bg-primary/5 text-sm font-medium transition-all duration-200"
                     >
                       <Plus size={16} />
                       Agregar miembro
-                    </button>
+                    </Button>
 
                     <div className="mt-4">
-                      <button
+                      <Button
                         onClick={() => handleRoleSubmit(role.key)}
                         disabled={!isRoleValid(role.key) || isSubmitting}
-                        className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-primary text-white font-medium hover:opacity-90 transition-all disabled:opacity-50"
+                        className="px-6"
                       >
                         {isSubmitting ? "Enviando..." : "Enviar"}
-                      </button>
+                      </Button>
                     </div>
                   </>
                 )}
@@ -274,17 +302,19 @@ const ModuleTeamRegistration = ({ onComplete }: ModuleProps) => {
         </div>
 
         <div className="text-center mt-10">
-          <button
+          <Button
             onClick={onComplete}
-            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-primary text-white font-medium hover:opacity-90 transition-all"
+            className="px-6"
           >
             Continuar
             <ArrowRight className="inline ml-2" size={16} />
-          </button>
+          </Button>
         </div>
       </div>
     </div>
   );
-};
+});
+
+ModuleTeamRegistration.displayName = "ModuleTeamRegistration";
 
 export default ModuleTeamRegistration;

@@ -52,6 +52,7 @@ import { Button } from "@/components/ui/button";
 import WelliLogoFull from "@/components/WelliLogoFull";
 import welliLogoWhite from "@/assets/welli-logo-white.png";
 import { TrainingRoute } from "@/types/training";
+import { FARMER_MODULE_ORDER } from "@/lib/trainingModuleOrder";
 
 interface AppSidebarProps {
   currentModule: number;
@@ -60,7 +61,7 @@ interface AppSidebarProps {
   onGoToHub: () => void;
 }
 
-// Hunter modules (9)
+// Hunter modules (10)
 const hunterModules = [
   { id: 1, title: "¿Qué es Welli?", icon: Lightbulb },
   { id: 2, title: "Videos por Alianza", icon: PlayCircle },
@@ -69,8 +70,9 @@ const hunterModules = [
   { id: 5, title: "Validación y Cifras", icon: TrendingUp },
   { id: 6, title: "Welli en el Mundo", icon: Newspaper },
   { id: 7, title: "Propuesta de Valor", icon: Target },
-  { id: 8, title: "Quiz Final", icon: CheckSquare },
-  { id: 9, title: "Próximos Pasos", icon: ChevronRight },
+  { id: 8, title: "Registro Clínica", icon: Building2 },
+  { id: 9, title: "Quiz Final", icon: CheckSquare },
+  { id: 10, title: "Próximos Pasos", icon: ChevronRight },
 ];
 
 // Farmer/CS modules - Phase 1 (11)
@@ -81,6 +83,7 @@ const farmerPhase1Modules = [
   { id: 4, title: "Objeciones y Cierre", icon: MessageSquare },
   { id: 5, title: "¿Afecta el Score?", icon: ShieldQuestion },
   { id: 6, title: "¿Cómo Funciona?", icon: PlayCircle },
+  { id: 21, title: "Registro Clínica", icon: Building2 },
   { id: 7, title: "Perfilamiento", icon: Target },
   { id: 8, title: "Welli Check", icon: Zap },
   { id: 9, title: "Zona de Prueba", icon: LayoutDashboard },
@@ -99,7 +102,6 @@ const farmerPhase2Modules = [
   { id: 18, title: "Welli Cupones", icon: Ticket },
   { id: 19, title: "Referidos", icon: Gift },
   { id: 20, title: "Material POP", icon: Image },
-  { id: 21, title: "Registro Clínica", icon: Building2 },
   { id: 22, title: "Quiz Final", icon: CheckSquare },
   { id: 23, title: "Checklist del Éxito", icon: CheckSquare },
 ];
@@ -231,7 +233,7 @@ const AppSidebar = ({ currentModule, onModuleChange, currentRoute, onGoToHub }: 
           <SidebarMenu>
             {farmerPhase1Modules.map((module) => {
               const isActive = currentModule === module.id;
-              const isCompleted = currentModule > module.id;
+              const isCompleted = FARMER_MODULE_ORDER.indexOf(currentModule) > FARMER_MODULE_ORDER.indexOf(module.id);
               
               return (
                 <SidebarMenuItem key={module.id}>
@@ -260,7 +262,7 @@ const AppSidebar = ({ currentModule, onModuleChange, currentRoute, onGoToHub }: 
           <SidebarMenu>
             {farmerPhase2Modules.map((module) => {
               const isActive = currentModule === module.id;
-              const isCompleted = currentModule > module.id;
+              const isCompleted = FARMER_MODULE_ORDER.indexOf(currentModule) > FARMER_MODULE_ORDER.indexOf(module.id);
               
               return (
                 <SidebarMenuItem key={module.id}>

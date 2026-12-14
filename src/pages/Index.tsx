@@ -5,6 +5,7 @@ import AppSidebar from "@/components/AppSidebar";
 import WelliLogoFull from "@/components/WelliLogoFull";
 import { Calculator } from "lucide-react";
 import { TrainingRoute } from "@/types/training";
+import { FARMER_MODULE_ORDER, nextFarmerModule } from "@/lib/trainingModuleOrder";
 
 // Hub
 import TrainingHub from "@/pages/TrainingHub";
@@ -104,7 +105,7 @@ import ExpressAliadosModule7NextSteps from "@/components/express-aliados/Express
 type ExpressPhase = 'preparation' | 'ready' | 'presentation';
 
 const ROUTE_MODULES = {
-  hunter: 9,
+  hunter: 10,
   farmer: 23,
   aliado: 5,
   'maestria-equipo': 11,
@@ -133,6 +134,11 @@ const Index = forwardRef<HTMLDivElement>((_, ref) => {
   };
 
   const handleModuleComplete = () => {
+    if (currentRoute === 'farmer') {
+      setCurrentModule(nextFarmerModule(currentModule));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const totalModules = ROUTE_MODULES[currentRoute as keyof typeof ROUTE_MODULES] || 1;
     if (currentModule < totalModules) {
       setCurrentModule(currentModule + 1);
@@ -171,8 +177,9 @@ const Index = forwardRef<HTMLDivElement>((_, ref) => {
       case 5: return <HunterModule7Validation onComplete={handleModuleComplete} />;
       case 6: return <HunterModule8Press onComplete={handleModuleComplete} />;
       case 7: return <HunterModule2ValueProposition onComplete={handleModuleComplete} />;
-      case 8: return <HunterModule9Quiz onComplete={handleModuleComplete} />;
-      case 9: return <HunterModule10NextSteps onComplete={handleGoToHub} />;
+      case 8: return <ModuleTeamRegistration onComplete={handleModuleComplete} />;
+      case 9: return <HunterModule9Quiz onComplete={handleModuleComplete} />;
+      case 10: return <HunterModule10NextSteps onComplete={handleGoToHub} />;
       default: return <HunterModule1WhatIsWelli onComplete={handleModuleComplete} />;
     }
   };
@@ -293,10 +300,10 @@ const Index = forwardRef<HTMLDivElement>((_, ref) => {
         return { title: 'Hunter', subtitle: 'Conquista Clínicas', color: 'welli-orange', total: 10 };
       case 'farmer':
         return {
-          title: currentModule <= 11 ? 'Fase 1: Fundamentos' : 'Fase 2: Cierre',
+          title: currentModule <= 11 || currentModule === 21 ? 'Fase 1: Fundamentos' : 'Fase 2: Cierre',
           subtitle: 'Farmer / CS',
-          color: currentModule <= 11 ? 'welli-yellow' : 'secondary',
-          total: 21,
+          color: currentModule <= 11 || currentModule === 21 ? 'welli-yellow' : 'secondary',
+          total: 23,
         };
       case 'aliado':
         return { title: 'Aliado Médico', subtitle: 'Guía Rápida', color: 'welli-yellow', total: 5 };
@@ -346,7 +353,7 @@ const Index = forwardRef<HTMLDivElement>((_, ref) => {
                 ? "bg-welli-orange/20 text-foreground border border-welli-orange/50"
                 : currentRoute === 'aliado' || currentRoute === 'express-aliados'
                 ? "bg-welli-yellow/30 text-foreground border border-welli-yellow/50"
-                : currentRoute === 'farmer' && currentModule <= 11
+                : currentRoute === 'farmer' && (currentModule <= 11 || currentModule === 21)
                 ? "bg-welli-yellow/30 text-foreground border border-welli-yellow/50"
                 : "bg-secondary/20 text-foreground border border-secondary/30"
             }`}>
@@ -354,7 +361,7 @@ const Index = forwardRef<HTMLDivElement>((_, ref) => {
             </div>
 
             <div className="hidden md:flex items-center gap-2 text-sm text-muted-foreground">
-              <span className="font-medium text-foreground">{currentModule}</span>
+              <span className="font-medium text-foreground">{currentRoute === 'farmer' ? FARMER_MODULE_ORDER.indexOf(currentModule) + 1 : currentModule}</span>
               <span>/</span>
               <span>{routeInfo.total}</span>
             </div>
