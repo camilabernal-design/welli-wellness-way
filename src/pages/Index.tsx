@@ -109,7 +109,7 @@ const ROUTE_MODULES = {
   farmer: 23,
   aliado: 5,
   'maestria-equipo': 11,
-  'express-aliados': 10,
+  'express-aliados': 11,
   'equipos-medicos': 18,
 };
 
@@ -251,8 +251,9 @@ const Index = forwardRef<HTMLDivElement>((_, ref) => {
       case 6: return <ExpressAliadosModule5Trust onComplete={handleModuleComplete} />;
       case 7: return <ExpressAliadosModule6FirstActivation onComplete={handleModuleComplete} />;
       case 8: return <WelliPointsModule onComplete={handleModuleComplete} />;
-      case 9: return <WelliCuponesModule onComplete={handleModuleComplete} />;
-      case 10: return <ExpressAliadosModule7NextSteps onComplete={handleGoToHub} />;
+      case 9: return <ModuleTeamRegistration onComplete={handleModuleComplete} />;
+      case 10: return <WelliCuponesModule onComplete={handleModuleComplete} />;
+      case 11: return <ExpressAliadosModule7NextSteps onComplete={handleGoToHub} />;
       default: return <ExpressAliadosModule1Welcome onComplete={handleModuleComplete} />;
     }
   };
@@ -310,7 +311,7 @@ const Index = forwardRef<HTMLDivElement>((_, ref) => {
       case 'maestria-equipo':
         return { title: 'Maestría en Capacitación', subtitle: 'Metodología comercial', color: 'secondary', total: 11 };
       case 'express-aliados':
-        return { title: 'Capacitación Express', subtitle: 'Onboarding aliado', color: 'welli-yellow', total: 9 };
+        return { title: 'Capacitación Express', subtitle: 'Onboarding aliado', color: 'welli-yellow', total: 11 };
       case 'equipos-medicos':
         return {
           title: currentModule <= 8 ? 'Fase 1: Nivel directivo' : 'Fase 2: Fuerza comercial',

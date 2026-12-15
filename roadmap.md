@@ -5,3 +5,4 @@
 - [x] Move clinic registration after How it works in Farmer and before the final quiz in Hunter.
 - [x] Add the team's purpose above the shared form and verify both presentations.
 - [x] Identify the existing destination for registration data.
+- [x] Add the shared clinic registration after Welli Points in Express and verify navigation.

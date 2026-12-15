@@ -94,7 +94,7 @@ const allRoutes: RouteCard[] = [
     borderColor: 'border-welli-yellow',
     bgColor: 'bg-welli-yellow/15',
     duration: '~25 min',
-    modules: 10,
+    modules: 11,
     badge: 'NUEVO',
     category: 'aliados',
   },
